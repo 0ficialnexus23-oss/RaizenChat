@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raizen Chat</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- FIREBASE -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+  <div id="login">
+    <h1>RAIZEN</h1>
+    <input type="text" id="username" placeholder="Tu nombre">
+    <button onclick="login()">Entrar</button>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="hidden">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <h2>Raizen</h2>
+      <button onclick="showSection('chat')">💬 Chat</button>
+      <button onclick="showSection('settings')">⚙️ Config</button>
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="content">
+
+      <!-- CHAT -->
+      <div id="chat" class="section">
+        <div id="messages"></div>
+
+        <input type="text" id="msg" placeholder="Mensaje...">
+        <button onclick="sendMessage()">Enviar</button>
+      </div>
+
+      <!-- CONFIG -->
+      <div id="settings" class="section hidden">
+        <h2>Configuración</h2>
+        <button onclick="clearChat()">Borrar chat</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
