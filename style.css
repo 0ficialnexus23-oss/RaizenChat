@@ -1,8 +1,7 @@
 body {
-  background: red;
+  background: #0a0f2c;
   margin: 0;
   font-family: Arial;
-  background: #0a0f2c;
   color: white;
 }
 
@@ -57,6 +56,8 @@ button {
   background: rgba(255, 255, 255, 0.1);
   padding: 10px;
   border-radius: 10px;
+  transition: all 0.3s;
+  /* Transición para animaciones */
 }
 
 .message {
@@ -65,4 +66,34 @@ button {
   margin: 5px;
   padding: 8px;
   border-radius: 10px;
+  opacity: 0;
+  /* Para la animación */
+  animation: fadeIn 0.5s forwards;
+  /* Animación de entrada */
+}
+
+/* Animación de aparición */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CONTACTOS */
+#contact-list {
+  margin-top: 20px;
+}
+
+.contact {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 10px;
+  cursor: pointer;
 }

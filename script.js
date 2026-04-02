@@ -18,12 +18,30 @@ const db = firebase.firestore();
 // LOGIN
 function login() {
   let user = document.getElementById("username").value;
-  if (!user) return alert("Escribe tu nombre");
+  let password = document.getElementById("password").value;
+
+  if (!user || !password) return alert("Escribe tu nombre y contraseña");
 
   localStorage.setItem("user", user);
+  // Aquí puedes agregar lógica de autenticación si es necesario
 
   document.getElementById("login").classList.add("hidden");
   document.getElementById("app").classList.remove("hidden");
+  loadContacts();
+}
+
+// CARGAR CONTACTOS
+function loadContacts() {
+  const contacts = ["Juan", "María", "Pedro"]; // Simulación de contactos
+  let contactList = document.getElementById("contact-list");
+  contactList.innerHTML = "";
+
+  contacts.forEach(contact => {
+    let div = document.createElement("div");
+    div.textContent = contact;
+    div.onclick = () => alert(`Chat con ${contact}`);
+    contactList.appendChild(div);
+  });
 }
 
 // CAMBIAR SECCIONES
@@ -75,4 +93,9 @@ db.collection("messages")
 // BORRAR CHAT
 function clearChat() {
   alert("Función avanzada luego 😤");
+}
+
+// SUSCRIPCIÓN PREMIUM
+function premiumSubscription() {
+  alert("Suscripción a Premium activada por $5/mes. ¡Anuncios eliminados!");
 }

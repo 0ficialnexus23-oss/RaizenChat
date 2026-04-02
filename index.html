@@ -7,8 +7,6 @@
   <title>Raizen Chat</title>
 
   <link rel="stylesheet" href="style.css">
-
-  <!-- FIREBASE -->
   <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
 </head>
@@ -19,6 +17,7 @@
   <div id="login">
     <h1>RAIZEN</h1>
     <input type="text" id="username" placeholder="Tu nombre">
+    <input type="password" id="password" placeholder="Contraseña">
     <button onclick="login()">Entrar</button>
   </div>
 
@@ -29,6 +28,8 @@
     <div class="sidebar">
       <h2>Raizen</h2>
       <button onclick="showSection('chat')">💬 Chat</button>
+      <button onclick="showSection('contacts')">📞 Contactos</button>
+      <button onclick="showSection('groups')">👥 Grupos</button>
       <button onclick="showSection('settings')">⚙️ Config</button>
     </div>
 
@@ -38,14 +39,27 @@
       <!-- CHAT -->
       <div id="chat" class="section">
         <div id="messages"></div>
-
         <input type="text" id="msg" placeholder="Mensaje...">
         <button onclick="sendMessage()">Enviar</button>
+        <button onclick="clearChat()">Borrar chat</button>
+      </div>
+
+      <!-- CONTACTOS -->
+      <div id="contacts" class="section hidden">
+        <h2>Contactos</h2>
+        <div id="contact-list"></div>
+      </div>
+
+      <!-- GRUPOS -->
+      <div id="groups" class="section hidden">
+        <h2>Grupos</h2>
+        <p>Función en desarrollo...</p>
       </div>
 
       <!-- CONFIG -->
       <div id="settings" class="section hidden">
         <h2>Configuración</h2>
+        <button onclick="premiumSubscription()">Suscribirse a Premium ($5/mes)</button>
         <button onclick="clearChat()">Borrar chat</button>
       </div>
 
